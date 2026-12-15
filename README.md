@@ -32,7 +32,7 @@
 │   │   ├─ script.js           # インタラクション（ドラッグ、リンク等）
 │   │   └─ screensaver.js      # スクリーンセーバーのアニメーション
 │   └─ images/
-│       ├─ logo.jpg            # バンドロゴ
+│       ├─ logo.png            # バンドロゴ
 │       ├─ artist.jpg          # ヒーロー画像
 │       ├─ ScienceChildren.jpg # Science Children のジャケ写
 │       ├─ rooms.jpg           # rooms のジャケ写

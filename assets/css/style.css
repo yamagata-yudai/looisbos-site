@@ -3761,8 +3761,10 @@ button.window-btn {
     outline-offset: 2px;
 }
 
-/* Long icon names wrap instead of overlapping */
-.desktop-icon span:not(.ico) {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+/* Long icon names wrap instead of overlapping (phones) */
+@media (max-width: 768px) {
+    .desktop-icon span:not(.ico) {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
 }

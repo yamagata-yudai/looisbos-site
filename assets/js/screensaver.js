@@ -17,7 +17,7 @@ class Screensaver {
 
         // ロゴ
         this.logo       = new Image();
-        this.logo.src   = 'assets/images/logo.jpg';
+        this.logo.src   = 'assets/images/logo.png';
         this.logoW      = 320;
         this.logoH      = 0;   // ロード後に計算
         this.logoReady  = false;
