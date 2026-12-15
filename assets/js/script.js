@@ -300,9 +300,16 @@ document.addEventListener('DOMContentLoaded', () => {
             trash: [600, 130],
             sweeper: [740, 90]
         };
+        const noUpcoming = !document.querySelector('#live-upcoming .live-card:not([data-placeholder])');
+        const firstWindow = noUpcoming ? 'disco' : 'live';
+        cascade[firstWindow] = [560, 60];
+        const icons = document.querySelector('.desktop-icons');
+        const iconsRight = icons ? icons.getBoundingClientRect().right + 16 : 0;
+        const shiftX = Math.max(0, iconsRight - cascade.hero[0]);
         const areaW = window.innerWidth;
         windows.forEach(win => {
-            const pos = cascade[win.id] || [140, 80];
+            const base = cascade[win.id] || [140, 80];
+            const pos = [base[0] + shiftX, base[1]];
             const winW = win.id === 'hero' ? 460 : 560;
             const left = Math.max(10, Math.min(pos[0], areaW - winW - 30));
             win.style.position = 'absolute';
@@ -313,9 +320,9 @@ document.addEventListener('DOMContentLoaded', () => {
         windowsAbsolutified = true;
 
         windows.forEach(win => {
-            if (win.id !== 'hero' && win.id !== 'live') closeWindow(win.id);
+            if (win.id !== 'hero' && win.id !== firstWindow) closeWindow(win.id);
         });
-        bringToFront(document.getElementById('live'));
+        bringToFront(document.getElementById(firstWindow));
         updateTaskbar();
 
         windows.forEach(win => {

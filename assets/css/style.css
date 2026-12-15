@@ -3727,3 +3727,42 @@ body.booting {
     text-decoration: underline;
     color: #4d8cf5;
 }
+
+/* Hero shortcuts */
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 12px;
+}
+
+.hero-cta-btn {
+    font-size: 13px;
+    padding: 6px 16px;
+}
+
+/* Window controls as real buttons */
+button.window-btn {
+    appearance: none;
+    background: none;
+    border: 1px solid transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    padding: 0 3px;
+    margin: 0;
+}
+
+.window-btn:focus-visible,
+.hero-cta-btn:focus-visible,
+.desktop-icon:focus-visible {
+    outline: 2px dashed #00f0ff;
+    outline-offset: 2px;
+}
+
+/* Long icon names wrap instead of overlapping */
+.desktop-icon span:not(.ico) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}

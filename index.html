@@ -19,12 +19,74 @@
     <meta property="og:image:alt" content="Looisbos アーティスト写真">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@looisbos">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "name": "Looisbos",
+      "url": "https://looisbos.com/",
+      "image": "https://looisbos.com/assets/images/og_default.jpg",
+      "logo": "https://looisbos.com/assets/images/logo.jpg",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Tokyo, Japan"
+      },
+      "email": "rooibossanova@gmail.com",
+      "sameAs": [
+        "https://x.com/looisbos",
+        "https://www.instagram.com/looisbos/",
+        "https://www.youtube.com/@looisbos_ch526",
+        "https://www.tiktok.com/@looisbos_band"
+      ],
+      "member": [
+        {
+          "@type": "OrganizationRole",
+          "member": {
+            "@type": "Person",
+            "name": "Gatta"
+          },
+          "roleName": "Vocal & Drums"
+        },
+        {
+          "@type": "OrganizationRole",
+          "member": {
+            "@type": "Person",
+            "name": "Yui"
+          },
+          "roleName": "Guitar & Vocal"
+        },
+        {
+          "@type": "OrganizationRole",
+          "member": {
+            "@type": "Person",
+            "name": "Mazda"
+          },
+          "roleName": "Guitar"
+        },
+        {
+          "@type": "OrganizationRole",
+          "member": {
+            "@type": "Person",
+            "name": "Mio"
+          },
+          "roleName": "Bass"
+        }
+      ],
+      "album": {
+        "@type": "MusicAlbum",
+        "name": "Groceries",
+        "datePublished": "2026-07-01",
+        "albumReleaseType": "https://schema.org/EPRelease",
+        "url": "https://friendship.lnk.to/Groceries_Looisbos"
+      }
+    }
+    </script>
     <link rel="icon" href="assets/icons/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20260821c">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215a">
 </head>
 
 <body>
@@ -76,7 +138,7 @@
             <p>WAIT...</p>
         </div>
         <div id="xp-load-screen" class="xp-load-screen" style="display: none;">
-            <img src="assets/images/logo.png" alt="Looisbos Logo" class="xp-load-logo">
+            <img src="assets/images/logo.jpg" alt="Looisbos Logo" class="xp-load-logo">
             <div class="xp-load-bar">
                 <div class="xp-load-progress"></div>
             </div>
@@ -250,9 +312,9 @@
                     Looisbos.exe
                 </div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize" aria-label="Minimize">_</div>
-                    <div class="window-btn" data-action="maximize" aria-label="Maximize">□</div>
-                    <div class="window-btn" data-action="close" aria-label="Close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content" style="text-align: center; background: #000;">
@@ -261,8 +323,12 @@
                         style="width: 100%; height: auto; display: block;" loading="eager">
                 </div>
                 <div style="margin-top: 20px; color: #fff;">
-                    <img src="assets/images/logo.png" alt="Looisbos" class="logo-img-hero" style="filter: invert(1);">
+                    <img src="assets/images/logo.jpg" alt="Looisbos" class="logo-img-hero" style="filter: invert(1);">
                     <p class="hero-subtitle" style="margin-top: 10px;">A Band from Tokyo, Japan 🍵</p>
+                    <div class="hero-cta">
+                        <a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener" class="disco-btn hero-cta-btn">&#9654; Groceries を聴く</a>
+                        <a href="#live" class="disco-btn disco-btn-sub hero-cta-btn open-window-link" data-window="live">次のライブ</a>
+                    </div>
                     <!-- Y2K: Visitor counter -->
                     <div class="y2k-visitor">
                         <div class="y2k-visitor-row">
@@ -283,9 +349,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-mycomputer" aria-hidden="true"></span> マイ コンピュータ</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content mycomp-content">
@@ -400,9 +466,9 @@
             <div class="title-bar" style="background: linear-gradient(90deg, #2b2b2b, #4a4a4a);">
                 <div class="title-bar-text" style="color: #0f0;"><span class="ico ico-disco" aria-hidden="true"></span> WINAMP - DISCOGRAPHY</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content disco-content">
@@ -601,9 +667,9 @@
             <div class="title-bar" style="background: linear-gradient(90deg, #7b0a0a, #b52a2a);">
                 <div class="title-bar-text"><span class="ico ico-live" aria-hidden="true"></span> Scheduler - LIVE SCHEDULE</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content">
@@ -616,7 +682,7 @@
 
                 <div class="xp-tab-panel xp-tab-panel-active" id="live-upcoming" role="tabpanel">
 
-                <div class="live-card live-pickup">
+                <div class="live-card live-pickup" data-placeholder>
                     <div class="live-pin">★ NEXT</div>
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>次のライブは準備中です</h3>
                     <p class="live-reserve">決まり次第、各SNSでお知らせします🍵
@@ -710,9 +776,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-news" aria-hidden="true"></span> News - Notepad</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content">
@@ -956,9 +1022,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-bio" aria-hidden="true"></span> System Properties - Biography</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content">
@@ -1018,9 +1084,9 @@
                 <div class="title-bar-text"><span class="ico ico-podcast" aria-hidden="true"></span> podcast.exe - ゆっくりお茶でも
                 </div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content podcast-content">
@@ -1056,9 +1122,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-mail" aria-hidden="true"></span> Outlook Express - New Message</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content">
@@ -1093,9 +1159,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-trash" aria-hidden="true"></span> ごみ箱</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content trash-content">
@@ -1136,9 +1202,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-sweeper" aria-hidden="true"></span> Rooibosweeper</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content sweeper-content">
@@ -1162,9 +1228,9 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-pictures" aria-hidden="true"></span> My Pictures</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" data-action="minimize">_</div>
-                    <div class="window-btn" data-action="maximize">□</div>
-                    <div class="window-btn" data-action="close">×</div>
+                    <button type="button" class="window-btn" data-action="minimize" aria-label="最小化">_</button>
+                    <button type="button" class="window-btn" data-action="maximize" aria-label="最大化">□</button>
+                    <button type="button" class="window-btn" data-action="close" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="window-content pictures-content">
@@ -1355,7 +1421,7 @@
     </div>
     <div id="keitai-pull" class="keitai-pull">↓ 引っ張って再起動</div>
     <div id="keitai-standby" class="keitai-standby">
-        <img src="assets/images/logo.png" alt="Looisbos" class="keitai-standby-logo">
+        <img src="assets/images/logo.jpg" alt="Looisbos" class="keitai-standby-logo">
         <div class="keitai-standby-clock" id="keitai-standby-clock">--:--</div>
         <div class="keitai-standby-date" id="keitai-standby-date"></div>
         <div class="keitai-standby-hint">画面をタップしてください</div>
@@ -1384,7 +1450,7 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-trash" aria-hidden="true"></span> ごみ箱</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" id="trash-dialog-x">×</div>
+                    <button type="button" class="window-btn" id="trash-dialog-x" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="trash-dialog-body">
@@ -1403,7 +1469,7 @@
             <div class="title-bar">
                 <div class="title-bar-text"><span class="ico ico-pictures" aria-hidden="true"></span> Windows Picture and Fax Viewer</div>
                 <div class="title-bar-controls">
-                    <div class="window-btn" id="viewer-close-btn">×</div>
+                    <button type="button" class="window-btn" id="viewer-close-btn" aria-label="閉じる">×</button>
                 </div>
             </div>
             <div class="photo-viewer-stage">
@@ -1430,7 +1496,7 @@
         <a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener">▶ 聴いてみる</a>
     </div>
 
-    <script src="assets/js/script.js?v=20260821c"></script>
+    <script src="assets/js/script.js?v=20261215a"></script>
     <script>
 
         // Simple Clock for Taskbar
@@ -1464,7 +1530,7 @@
             }
         })();
     </script>
-    <script src="assets/js/screensaver.js?v=20260716"></script>
+    <script src="assets/js/screensaver.js?v=20261215a"></script>
     <script src="assets/js/y2k.js?v=20260821b"></script>
     <script src="assets/js/assistant.js?v=20260716b"></script>
     <script src="assets/js/keitai.js?v=20260716"></script>
