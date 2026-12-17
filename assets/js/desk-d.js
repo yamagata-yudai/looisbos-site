@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && current) {
+        if (e.key === 'Escape' && current && !document.querySelector('.photo-viewer.open, .trash-dialog.open')) {
             close();
             clearHash();
         }
