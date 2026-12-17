@@ -3768,3 +3768,13 @@ button.window-btn {
         overflow-wrap: anywhere;
     }
 }
+
+.news-lang-note {
+    margin: -0.5rem 0 1rem;
+    font-size: 0.78rem;
+    color: #555;
+}
+
+.live-reserve-en {
+    color: #555;
+}

@@ -15,6 +15,7 @@ index.html          # メインページ（全コンテンツ）
 assets/
   css/style.css     # デザイン全般
   js/
+    announce.js     # 告知（ニュース帯・付箋・通知）の設定
     script.js       # インタラクション（ドラッグ、ナビ等）
     screensaver.js  # スクリーンセーバー
     audio_manager.js

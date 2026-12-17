@@ -420,9 +420,30 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
+    function selectRelease(index) {
+        document.querySelectorAll('.disco-row').forEach(r => {
+            const on = Number(r.dataset.index) === index;
+            r.classList.toggle('is-selected', on);
+            r.setAttribute('aria-pressed', String(on));
+        });
+        document.querySelectorAll('.disco-detail').forEach((d, i) => { d.hidden = i !== index; });
+    }
+
+    function focusRelease(id) {
+        if (!id.startsWith('disco-')) return false;
+        const row = document.querySelector(`.disco-row[data-slug="${CSS.escape(id.slice(6))}"]`);
+        if (!row) return false;
+        selectRelease(Number(row.dataset.index));
+        focusWindow('disco');
+        return true;
+    }
+
+    function focusById(id) {
+        return focusNewsItem(id) || focusRelease(id) || focusWindow(id);
+    }
+
     function focusWindowFromHash() {
-        const id = decodeURIComponent(location.hash).replace(/^#/, '');
-        return focusNewsItem(id) || focusWindow(id);
+        return focusById(decodeURIComponent(location.hash).replace(/^#/, ''));
     }
 
     focusWindowFromHash();
@@ -489,16 +510,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (discoRows.length && discoDetails.length) {
         discoRows.forEach(row => {
             row.addEventListener('click', () => {
-                const index = Number(row.dataset.index);
-                discoRows.forEach(r => {
-                    const on = Number(r.dataset.index) === index;
-                    r.classList.toggle('is-selected', on);
-                    r.setAttribute('aria-pressed', String(on));
-                });
-                discoDetails.forEach((d, i) => { d.hidden = i !== index; });
+                selectRelease(Number(row.dataset.index));
+                if (row.dataset.slug) history.replaceState(null, '', '#disco-' + row.dataset.slug);
             });
         });
     }
+
+    document.querySelectorAll('.disco-copy').forEach(btn => {
+        const label = btn.textContent;
+        btn.addEventListener('click', async () => {
+            const url = location.origin + location.pathname + '#disco-' + btn.dataset.slug;
+            try {
+                await navigator.clipboard.writeText(url);
+                btn.textContent = 'コピーしました';
+            } catch {
+                window.prompt('このリンクをコピーしてください', url);
+            }
+            setTimeout(() => { btn.textContent = label; }, 2000);
+        });
+    });
 
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
@@ -720,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('click', (e) => {
             e.preventDefault();
             const id = el.dataset.window;
-            if (focusWindow(id)) history.replaceState(null, '', '#' + id);
+            if (focusById(id)) history.replaceState(null, '', '#' + id);
         });
     });
 

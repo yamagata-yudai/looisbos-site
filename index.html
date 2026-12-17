@@ -24,6 +24,7 @@
       "@context": "https://schema.org",
       "@type": "MusicGroup",
       "name": "Looisbos",
+      "description": "Looisbos is a four-piece band from Tokyo, Japan. The members met at a university in Hakusan, Tokyo, and became friends over their love of tea.",
       "url": "https://looisbos.com/",
       "image": "https://looisbos.com/assets/images/og_default.jpg",
       "logo": "https://looisbos.com/assets/images/logo.png",
@@ -86,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261215b">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216">
 </head>
 
 <body>
@@ -138,7 +139,7 @@
             <p>WAIT...</p>
         </div>
         <div id="xp-load-screen" class="xp-load-screen" style="display: none;">
-            <img src="assets/images/logo.png" alt="Looisbos Logo" class="xp-load-logo">
+            <img src="assets/images/logo.png?v=20261216" alt="Looisbos Logo" class="xp-load-logo">
             <div class="xp-load-bar">
                 <div class="xp-load-progress"></div>
             </div>
@@ -297,11 +298,7 @@
     <!-- Y2K: News ticker -->
     <div class="y2k-ticker-wrap">
         <span class="y2k-ticker-label">★ NEWS</span>
-        <span class="y2k-ticker-track">
-            <a href="#live" class="y2k-ticker-link open-window-link" data-window="live">11/28 横浜天王町STUDIO OLIVE ご来場ありがとうございました🙏</a> &nbsp;★&nbsp;
-            <a href="#live" class="y2k-ticker-link open-window-link" data-window="live">次のライブは準備中！決まり次第SNSでお知らせします</a> &nbsp;★&nbsp;
-            <a href="#disco" class="y2k-ticker-link open-window-link" data-window="disco">4th EP "Groceries" 配信中！</a>
-        </span>
+        <span class="y2k-ticker-track"></span>
     </div>
 
     <main class="container">
@@ -323,7 +320,7 @@
                         style="width: 100%; height: auto; display: block;" loading="eager">
                 </div>
                 <div style="margin-top: 20px; color: #fff;">
-                    <img src="assets/images/logo.png" alt="Looisbos" class="logo-img-hero" style="filter: invert(1);">
+                    <img src="assets/images/logo.png?v=20261216" alt="Looisbos" class="logo-img-hero" style="filter: invert(1);">
                     <p class="hero-subtitle" style="margin-top: 10px;">A Band from Tokyo, Japan 🍵</p>
                     <div class="hero-cta">
                         <a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener" class="disco-btn hero-cta-btn">&#9654; Groceries を聴く</a>
@@ -404,13 +401,13 @@
                                 <a href="#live" class="mycomp-tile mycomp-tile-hot open-window-link" data-window="live">
                                     <span class="ico ico-lg ico-live" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">live_schedule</span>
-                                    <span class="mycomp-tile-sub">次回は準備中</span>
+                                    <span class="mycomp-tile-sub" data-announce="live-tile">次回は準備中</span>
                                 </a>
                                 <a href="toritori.html" class="mycomp-tile"
                                     target="_blank" rel="noopener">
                                     <span class="ico ico-lg ico-ticket" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">チケット取り置き</span>
-                                    <span class="mycomp-tile-sub">受付中の公演なし</span>
+                                    <span class="mycomp-tile-sub" data-announce="ticket-tile">受付中の公演なし</span>
                                 </a>
                             </div>
                         </section>
@@ -421,7 +418,7 @@
                                 <a href="#news" class="mycomp-tile open-window-link" data-window="news">
                                     <span class="ico ico-lg ico-news" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">news.txt</span>
-                                    <span class="mycomp-tile-sub">11 件 ・ 2026.08.14</span>
+                                    <span class="mycomp-tile-sub" data-announce="news-tile">12 件 ・ 2026.12.16</span>
                                 </a>
                                 <a href="#bio" class="mycomp-tile open-window-link" data-window="bio">
                                     <span class="ico ico-lg ico-bio" aria-hidden="true"></span>
@@ -473,7 +470,7 @@
             </div>
             <div class="window-content disco-content">
                 <div class="disco-viewer">
-                    <article class="disco-detail" id="disco-detail-0">
+                    <article class="disco-detail" id="disco-detail-0" data-slug="groceries">
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/groceries_jacket.jpg" alt="Groceries" loading="lazy">
@@ -489,10 +486,10 @@
                                 <li>4. Copy &amp; Paste</li>
                                 <li>5. Teenage</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><a href="groceries-comments.html" target="_blank" rel="noopener" class="disco-btn disco-btn-sub">推薦コメント</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><a href="groceries-comments.html" target="_blank" rel="noopener" class="disco-btn disco-btn-sub">推薦コメント</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="groceries">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-1" hidden>
+                    <article class="disco-detail" id="disco-detail-1" data-slug="teenage" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/teenage.jpg" alt="Teenage" loading="lazy">
@@ -504,10 +501,10 @@
                             <ul class="disco-tracklist">
                                 <li>1. Teenage</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/Teenage_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/Teenage_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="teenage">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-2" hidden>
+                    <article class="disco-detail" id="disco-detail-2" data-slug="sometimes" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/sometimes.jpg" alt="Sometimes (Remember My Past Self)" loading="lazy">
@@ -519,10 +516,10 @@
                             <ul class="disco-tracklist">
                                 <li>1. Sometimes (Remember My Past Self)</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/Sometimes_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/Sometimes_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="sometimes">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-3" hidden>
+                    <article class="disco-detail" id="disco-detail-3" data-slug="lovin-doo-be-doo" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/lovin_doobiedo.jpg" alt="Lovin&#x27; Doo-be-doo" loading="lazy">
@@ -534,10 +531,10 @@
                             <ul class="disco-tracklist">
                                 <li>1. Lovin' Doo-be-doo</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/LovinDoo-be-doo_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/LovinDoo-be-doo_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="lovin-doo-be-doo">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-4" hidden>
+                    <article class="disco-detail" id="disco-detail-4" data-slug="science-children" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/ScienceChildren.jpg" alt="Science Children (feat. Jan flu)" loading="lazy">
@@ -549,10 +546,10 @@
                             <ul class="disco-tracklist">
                                 <li>1. Science Children</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/SCft.JF_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/SCft.JF_Looisbos" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="science-children">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-5" hidden>
+                    <article class="disco-detail" id="disco-detail-5" data-slug="rooms" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/rooms.jpg" alt="rooms" loading="lazy">
@@ -568,10 +565,10 @@
                                 <li>4. Tell me</li>
                                 <li>5. It might be right</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/rooms" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/rooms" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="rooms">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-6" hidden>
+                    <article class="disco-detail" id="disco-detail-6" data-slug="vase" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/vase.jpeg" alt="vase" loading="lazy">
@@ -587,10 +584,10 @@
                                 <li>4. Folding Umbrella</li>
                                 <li>5. Common Sense</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://friendship.lnk.to/vase" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://friendship.lnk.to/vase" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="vase">リンクをコピー</button></div>
                         </div>
                     </article>
-                    <article class="disco-detail" id="disco-detail-7" hidden>
+                    <article class="disco-detail" id="disco-detail-7" data-slug="chairs" hidden>
                         <div class="disco-detail-jacket jacket-wrap">
                             <div class="vinyl-outer"><div class="vinyl"></div></div>
                             <img src="assets/images/chairs.jpg" alt="chairs" loading="lazy">
@@ -605,54 +602,54 @@
                                 <li>3. Nowhere</li>
                                 <li>4. papa</li>
                             </ul>
-                            <div class="disco-btns"><a href="https://open.spotify.com/album/0ysMSQVm1O9gg19Tfoo4NC?si=NqH8O498SrGPX6p3P2FZ_g" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a></div>
+                            <div class="disco-btns"><a href="https://open.spotify.com/album/0ysMSQVm1O9gg19Tfoo4NC?si=NqH8O498SrGPX6p3P2FZ_g" target="_blank" rel="noopener" class="disco-btn">配信で聴く &#9656;</a><button type="button" class="disco-btn disco-btn-sub disco-copy" data-slug="chairs">リンクをコピー</button></div>
                         </div>
                     </article>
                 </div>
                 <ol class="disco-list">
-                    <li><button type="button" class="disco-row is-selected" data-index="0" aria-pressed="true">
+                    <li><button type="button" class="disco-row is-selected" data-index="0" data-slug="groceries" aria-pressed="true">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">01</span>
                         <span class="disco-row-name">Groceries</span>
                         <span class="disco-row-kind">EP</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="1" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="1" data-slug="teenage" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">02</span>
                         <span class="disco-row-name">Teenage</span>
                         <span class="disco-row-kind">Single</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="2" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="2" data-slug="sometimes" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">03</span>
                         <span class="disco-row-name">Sometimes (Remember My Past Self)</span>
                         <span class="disco-row-kind">Single</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="3" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="3" data-slug="lovin-doo-be-doo" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">04</span>
                         <span class="disco-row-name">Lovin' Doo-be-doo</span>
                         <span class="disco-row-kind">Single</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="4" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="4" data-slug="science-children" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">05</span>
                         <span class="disco-row-name">Science Children (feat. Jan flu)</span>
                         <span class="disco-row-kind">Single</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="5" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="5" data-slug="rooms" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">06</span>
                         <span class="disco-row-name">rooms</span>
                         <span class="disco-row-kind">EP</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="6" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="6" data-slug="vase" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">07</span>
                         <span class="disco-row-name">vase</span>
                         <span class="disco-row-kind">EP</span>
                     </button></li>
-                    <li><button type="button" class="disco-row" data-index="7" aria-pressed="false">
+                    <li><button type="button" class="disco-row" data-index="7" data-slug="chairs" aria-pressed="false">
                         <span class="ico ico-disco" aria-hidden="true"></span>
                         <span class="disco-row-num">08</span>
                         <span class="disco-row-name">chairs</span>
@@ -689,6 +686,7 @@
                         <a href="https://x.com/looisbos" target="_blank">X (@looisbos)</a> /
                         <a href="https://www.instagram.com/looisbos/?hl=ja" target="_blank">Instagram (@looisbos)</a>
                     </p>
+                    <p class="live-reserve live-reserve-en" lang="en">Next show: TBA. Follow us on X or Instagram for updates.</p>
                 </div>
                 </div>
 
@@ -698,7 +696,7 @@
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>Imperfect "temperature" &amp; Cityspeak "Eve" Double Release Show</h3>
                     <p class="live-sub">〜Supertramp for the First Train〜</p>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年11月28日(土)</td></tr>
+                        <tr><th>DATE</th><td>2026.11.28 (Sat)</td></tr>
                         <tr><th>VENUE</th><td>横浜天王町 STUDIO OLIVE</td></tr>
                         <tr><th>TIME</th><td>open 17:00 / start 17:30</td></tr>
                         <tr><th>TICKET</th><td>¥2,000（+1D）</td></tr>
@@ -711,7 +709,7 @@
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>NINE SPICES 19th Anniversary</h3>
                     <p class="live-sub">☀ DAY TIME 公演（昼開場）</p>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年9月6日(日)</td></tr>
+                        <tr><th>DATE</th><td>2026.09.06 (Sun)</td></tr>
                         <tr><th>VENUE</th><td>新宿 NINE SPICES</td></tr>
                         <tr><th>TIME</th><td>open 11:30 / start 11:50</td></tr>
                         <tr><th>TICKET</th><td>adv ¥2,500 / door ¥3,000（+1D）</td></tr>
@@ -723,7 +721,7 @@
                 <div class="live-card live-past is-past">
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>"Groceries" release tour in HIMITSU</h3>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年8月23日(日)</td></tr>
+                        <tr><th>DATE</th><td>2026.08.23 (Sun)</td></tr>
                         <tr><th>VENUE</th><td>福岡 HIMITSU</td></tr>
                         <tr><th>TIME</th><td>open 18:30 / start 19:00</td></tr>
                         <tr><th>TICKET</th><td>¥2,500（+1D ¥600）</td></tr>
@@ -735,7 +733,7 @@
                 <div class="live-card live-past is-past">
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>Siesta Bis</h3>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年7月25日(土)</td></tr>
+                        <tr><th>DATE</th><td>2026.07.25 (Sat)</td></tr>
                         <tr><th>VENUE</th><td>吉祥寺DAYDREAM</td></tr>
                         <tr><th>TIME</th><td>open 18:30 / start 19:00</td></tr>
                         <tr><th>TICKET</th><td>¥3,000</td></tr>
@@ -747,7 +745,8 @@
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>吉凶わからず、自主企画 "laundrynotes" 〜東京編〜</h3>
                     <p class="live-sub">1st album「laundrynotes」release event</p>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年7月17日(金)</td></tr>
+                        <tr><th>DATE</th><td>2026.07.17 (Fri)</td></tr>
+                        <tr><th>VENUE</th><td>下北沢 THREE</td></tr>
                         <tr><th>TIME</th><td>open 18:30 / start 19:00</td></tr>
                         <tr><th>TICKET</th><td>adv/door 2,500/3,000 ＋1D</td></tr>
                         <tr><th>ACT</th><td>吉凶わからず、／ おどるアナグマ ／ キッサ・コッポラ ／ Looisbos ／ and more...!?</td></tr>
@@ -758,7 +757,7 @@
                 <div class="live-card live-past is-past">
                     <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>下北沢LIVE HAUS "True Coming Dream Vol.9"</h3>
                     <table class="live-meta">
-                        <tr><th>DATE</th><td>2026年3月29日(日)</td></tr>
+                        <tr><th>DATE</th><td>2026.03.29 (Sun)</td></tr>
                         <tr><th>VENUE</th><td>下北沢LIVE HAUS</td></tr>
                         <tr><th>TIME</th><td>open 15:00 / start 15:30</td></tr>
                         <tr><th>TICKET</th><td>adv ¥3,800 / door ¥4,300</td></tr>
@@ -783,7 +782,20 @@
             </div>
             <div class="window-content">
                 <h2 class="section-title">Latest Updates</h2>
+                <p class="news-lang-note" lang="en">News is posted in Japanese. Show details are listed in live_schedule, and releases in Discography.</p>
                 <div class="news-grid">
+                    <article class="news-item" id="news-20261216">
+                        <span class="news-date">2026.12.16 (Wed)</span>
+                        <h3 class="news-title"><span class="ico ico-news" aria-hidden="true"></span>【御礼】11/28 横浜天王町 STUDIO OLIVE 終演しました</h3>
+                        <div class="news-excerpt">
+                            11/28(土)、横浜天王町 STUDIO OLIVE の <strong>Imperfect "temperature" &amp; Cityspeak "Eve" Double Release Show</strong> に出演しました🙏<br><br>
+                            ご来場いただいた皆さん、共演の皆さん、本当にありがとうございました🍵<br><br>
+                            次のライブは準備中です。決まり次第、各SNSでお知らせします！<br>
+                            <a href="https://x.com/looisbos" target="_blank" rel="noopener">X (@looisbos)</a> /
+                            <a href="https://www.instagram.com/looisbos/?hl=ja" target="_blank" rel="noopener">Instagram (@looisbos)</a>
+                            <p class="news-more"><a href="#live" class="open-window-link" data-window="live"><span class="ico ico-live" aria-hidden="true"></span> 当日の出演者などは live_schedule の PAST で</a></p>
+                        </div>
+                    </article>
                     <article class="news-item" id="news-20260814">
                         <span class="news-date">2026.08.14 (Fri)</span>
                         <h3 class="news-title"><span class="ico ico-news" aria-hidden="true"></span>【LIVE】9/6 新宿NINE SPICES 19周年イベント出演決定！</h3>
@@ -855,6 +867,7 @@
                         <h3 class="news-title">吉凶わからず、自主企画 "laundrynotes" 〜東京編〜</h3>
                         <div class="news-excerpt">
                             1st album「laundrynotes」release event<br><br>
+                            📍 下北沢 THREE<br>
                             open/start 18:30/19:00<br>
                             adv/door 2,500/3,000＋1D<br><br>
                             [ACT]<br>
@@ -1032,13 +1045,13 @@
 
                     <div class="bio-text" style="text-align: left; margin-bottom: 2rem;">
                         <strong>Looisbos</strong><br><br>
-                        We are "Looisbos".<br>
+                        <span lang="en">We are "Looisbos".<br>
                         We were born in different parts of Japan and met by chance at a university in a town called
                         Hakusan in Tokyo.<br>
                         It didn't take long for our love of tea to make us friends.<br>
                         As we spent long hours together at our usual coffee shop after class, the tea in our hands
                         somehow turned into a musical instrument.<br>
-                        Even now, we still converse about the various events of the day.<br><br>
+                        Even now, we still converse about the various events of the day.</span><br><br>
                         私たちは "Looisbos" です。<br>
                         私たちは日本の別々の地域で生まれ、東京の白山という町にある大学で偶然出会いました。<br>
                         紅茶が大好きな私たちが友達になるのに、そう時間はかかりません。<br>
@@ -1416,12 +1429,12 @@
     </div>
     <div id="keitai-mail" class="keitai-mail">
         <span class="keitai-mail-icon">📩</span>
-        <span class="keitai-mail-text"><strong>新着メール 1件</strong><br><span>『Groceries』配信開始のお知らせ</span></span>
+        <span class="keitai-mail-text"><strong>新着メール 1件</strong><br><span></span></span>
         <span class="keitai-mail-close">×</span>
     </div>
     <div id="keitai-pull" class="keitai-pull">↓ 引っ張って再起動</div>
     <div id="keitai-standby" class="keitai-standby">
-        <img src="assets/images/logo.png" alt="Looisbos" class="keitai-standby-logo">
+        <img src="assets/images/logo.png?v=20261216" alt="Looisbos" class="keitai-standby-logo">
         <div class="keitai-standby-clock" id="keitai-standby-clock">--:--</div>
         <div class="keitai-standby-date" id="keitai-standby-date"></div>
         <div class="keitai-standby-hint">画面をタップしてください</div>
@@ -1429,7 +1442,6 @@
 
     <!-- Sticky Notes (Desktop Only) -->
     <div class="sticky-note sticky-note-yellow" style="right: 190px; top: 60px; --tilt: -3deg;">
-        11/28 天王町<br><strong>STUDIO OLIVE</strong><br>ありがとう！次のライブ準備中
     </div>
     <div class="sticky-note sticky-note-blue" style="right: 30px; top: 150px; --tilt: 2.5deg;">
         新曲デモ<br>そろそろ出す…<br><span class="sticky-note-small">(先週も書いた)</span>
@@ -1492,11 +1504,12 @@
     <!-- Y2K: Tray balloon -->
     <div id="y2k-balloon" class="y2k-balloon">
         <div class="y2k-balloon-close">×</div>
-        <p class="y2k-balloon-title"><span class="ico ico-disco" aria-hidden="true"></span> New EP "Groceries" 配信中！</p>
-        <a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener">▶ 聴いてみる</a>
+        <p class="y2k-balloon-title"><span class="ico ico-disco" aria-hidden="true"></span></p>
+        <a href=""></a>
     </div>
 
-    <script src="assets/js/script.js?v=20261215a"></script>
+    <script src="assets/js/announce.js?v=20261216"></script>
+    <script src="assets/js/script.js?v=20261216"></script>
     <script>
 
         // Simple Clock for Taskbar
@@ -1514,26 +1527,11 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Live countdown to Siesta Bis (2026-07-25)
-        (function () {
-            const el = document.getElementById('live-countdown');
-            if (!el) return;
-            const target = new Date('2026-07-25T19:00:00+09:00');
-            const now = new Date();
-            const days = Math.ceil((target - now) / 86400000);
-            if (days > 0) {
-                el.textContent = '開催まであと ' + days + ' 日';
-            } else if (days === 0) {
-                el.textContent = '★ 本日開催 ★';
-            } else {
-                el.textContent = 'ありがとうございました';
-            }
-        })();
     </script>
     <script src="assets/js/screensaver.js?v=20261215a"></script>
     <script src="assets/js/y2k.js?v=20260821b"></script>
-    <script src="assets/js/assistant.js?v=20260716b"></script>
-    <script src="assets/js/keitai.js?v=20260716"></script>
+    <script src="assets/js/assistant.js?v=20261216"></script>
+    <script src="assets/js/keitai.js?v=20261216"></script>
     <script src="assets/js/sweeper.js?v=20260821a"></script>
 </body>
 

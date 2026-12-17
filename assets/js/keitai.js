@@ -36,8 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mail.addEventListener('click', (e) => {
             hideMail();
             if (e.target.closest('.keitai-mail-close')) return;
-            const news = document.getElementById('news');
-            if (news) news.scrollIntoView({ behavior: 'smooth' });
+            const link = mail.dataset.link || '#news';
+            if (!link.startsWith('#')) {
+                window.open(link, '_blank', 'noopener');
+            } else if (location.hash === link && window.looisbosFocusFromHash) {
+                window.looisbosFocusFromHash();
+            } else {
+                location.hash = link;
+            }
         });
     }
 
