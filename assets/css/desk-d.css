@@ -102,7 +102,6 @@
     .deskd-logo {
         width: min(300px, 74vw);
         height: auto;
-        filter: brightness(0) invert(1);
     }
 
     .deskd-ep {

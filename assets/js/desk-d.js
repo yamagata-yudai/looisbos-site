@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const desk = document.createElement('div');
     desk.className = 'deskd-desk';
     desk.innerHTML =
-        '<img class="deskd-logo" src="assets/images/logo.png?v=20261216" alt="Looisbos">' +
+        '<img class="deskd-logo" src="assets/images/logo-letters.png?v=20261217" alt="Looisbos">' +
         '<section class="deskd-ep deskd-bev" aria-label="New EP Groceries">' +
             '<div class="deskd-ep-bar"><span>!! NEW EP OUT NOW !!</span>' +
             '<button type="button" class="deskd-x deskd-bev" aria-label="閉じる">×</button></div>' +
