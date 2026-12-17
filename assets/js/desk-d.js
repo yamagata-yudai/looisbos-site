@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dock = document.createElement('nav');
     dock.className = 'deskd-dock deskd-bev';
     dock.setAttribute('aria-label', 'メニュー');
-    [['disco', 'tape', 'Music'], ['live', 'ticket', 'Live'], ['news', 'notepad', 'News'], ['bio', 'floppy', 'Bio']]
+    [['disco', 'tape', 'Music'], ['live', 'ticket', 'Live'], ['news', 'notepad', 'News'], ['bio', 'floppy', 'Bio'], ['contact', 'envelope', 'Contact']]
         .forEach(([id, icon, label]) => {
             const a = document.createElement('a');
             a.href = '#' + id;

@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261216">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261217">
     <link rel="stylesheet" href="assets/css/desk-d.css?v=20261217">
 </head>
 
@@ -274,6 +274,10 @@
             <span class="ico ico-lg ico-news" aria-hidden="true"></span>
             <span>news.txt</span>
         </a>
+        <a href="#contact" class="desktop-icon app-icon" data-window="contact">
+            <span class="ico ico-lg ico-mail" aria-hidden="true"></span>
+            <span>お仕事のご依頼.eml</span>
+        </a>
         <a href="groceries-comments.html" target="_blank" class="desktop-icon">
             <span class="ico ico-lg ico-mail" aria-hidden="true"></span>
             <span>recommend.doc</span>
@@ -326,6 +330,7 @@
                     <div class="hero-cta">
                         <a href="https://friendship.lnk.to/Groceries_Looisbos" target="_blank" rel="noopener" class="disco-btn hero-cta-btn">&#9654; Groceries を聴く</a>
                         <a href="#live" class="disco-btn disco-btn-sub hero-cta-btn open-window-link" data-window="live">次のライブ</a>
+                        <a href="#contact" class="disco-btn disco-btn-sub hero-cta-btn open-window-link" data-window="contact">お仕事のご依頼</a>
                     </div>
                     <!-- Y2K: Visitor counter -->
                     <div class="y2k-visitor">
@@ -440,7 +445,7 @@
                                 <a href="#contact" class="mycomp-tile open-window-link" data-window="contact">
                                     <span class="ico ico-lg ico-mail" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">mail.eml</span>
-                                    <span class="mycomp-tile-sub">お問い合わせ</span>
+                                    <span class="mycomp-tile-sub">お仕事・ご依頼</span>
                                 </a>
                                 <a href="#sweeper" class="mycomp-tile open-window-link" data-window="sweeper">
                                     <span class="ico ico-lg ico-sweeper" aria-hidden="true"></span>
@@ -1143,25 +1148,41 @@
             </div>
             <div class="window-content">
                 <form class="contact-form" id="contact-form" onsubmit="sendMail(event)">
+                    <p class="contact-lead">ライブ出演・楽曲制作・取材など、お仕事のご依頼はこちらからどうぞ。</p>
                     <div class="form-group">
                         <label>To:</label>
-                        <div
-                            style="padding: 5px; background: #eee; border: 1px inset #808080; color: #555; font-size: 0.9rem;">
-                            rooibossanova@gmail.com
+                        <div class="contact-to">
+                            <span id="contact-address">rooibossanova@gmail.com</span>
+                            <button type="button" class="btn contact-copy" id="contact-copy">コピー</button>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="email">From (Email):</label>
-                        <input type="email" id="email" name="email" required>
+                        <label for="name">Name / お名前:</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
                     </div>
                     <div class="form-group">
-                        <label for="message">Body:</label>
+                        <label for="email">From / メール:</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kind">Type / ご依頼の種類:</label>
+                        <select id="kind" name="kind">
+                            <option>ライブ出演のご依頼</option>
+                            <option>楽曲制作・コラボ</option>
+                            <option>取材・メディア</option>
+                            <option>その他のお問い合わせ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="when">Date / ご希望の日程（あれば）:</label>
+                        <input type="text" id="when" name="when">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Body / ご依頼の内容:</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
                     </div>
-                    <div
-                        style="text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
-                        <span id="form-status" style="font-size: 0.8rem; color: #008000; display: none;">✔
-                            メールアプリが開きます</span>
+                    <div class="contact-send">
+                        <span id="form-status" class="contact-status" hidden>メールアプリが開きます。開かないときは、上のアドレスに直接お送りください。</span>
                         <button type="submit" class="btn btn-submit">Send(S)</button>
                     </div>
                 </form>
@@ -1301,15 +1322,32 @@
     <script>
         function sendMail(e) {
             e.preventDefault();
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-            const subject = encodeURIComponent('Looisbos Website - Message from ' + email);
-            const body = encodeURIComponent('From: ' + email + '\n\n' + message);
+            const val = (id) => document.getElementById(id).value.trim();
+            const kind = val('kind');
+            const subject = encodeURIComponent('【' + kind + '】' + val('name') + ' 様より（looisbos.com）');
+            const lines = [
+                'お名前: ' + val('name'),
+                'メール: ' + val('email'),
+                'ご依頼の種類: ' + kind,
+                'ご希望の日程: ' + (val('when') || '-'),
+                '',
+                val('message')
+            ];
+            const body = encodeURIComponent(lines.join('\n'));
             const mailtoLink = 'mailto:rooibossanova@gmail.com?subject=' + subject + '&body=' + body;
-            const status = document.getElementById('form-status');
-            status.style.display = 'inline';
+            document.getElementById('form-status').hidden = false;
             setTimeout(() => { window.location.href = mailtoLink; }, 200);
         }
+        document.getElementById('contact-copy').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            const text = document.getElementById('contact-address').textContent.trim();
+            const done = () => { btn.textContent = 'コピーしました'; setTimeout(() => { btn.textContent = 'コピー'; }, 1800); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => window.prompt('メールアドレス', text));
+            } else {
+                window.prompt('メールアドレス', text);
+            }
+        });
     </script>
 
     <!-- Y2K: Webring footer -->

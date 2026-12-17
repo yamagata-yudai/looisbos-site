@@ -3778,3 +3778,15 @@ button.window-btn {
 .live-reserve-en {
     color: #555;
 }
+
+/* Work requests (contact window) */
+.contact-lead { margin: 0 0 12px; font-family: var(--font-body); font-size: .85rem; line-height: 1.6; color: #000; }
+.contact-form .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.contact-form .form-group label { font-family: var(--font-ui); font-size: 12px; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; box-sizing: border-box; padding: 5px 6px; background: #fff; border: 2px solid; border-color: #808080 #dfdfdf #dfdfdf #808080; color: #000; border-radius: 0; }
+.contact-to { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; background: #eee; border: 1px inset #808080; color: #333; font-size: .9rem; }
+.contact-to span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.contact-copy { flex: 0 0 auto; padding: 3px 10px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; }
+.contact-send { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.contact-status { flex: 1 1 180px; font-size: .78rem; color: #006400; }
+.contact-status[hidden] { display: none; }
