@@ -1,0 +1,311 @@
+@media (max-width: 768px) {
+    body.deskd {
+        --deskd-pink: #d89a9e;
+        --deskd-brown: #5a2a24;
+        --deskd-top: 46px;
+        --deskd-dock: calc(68px + env(safe-area-inset-bottom));
+        background: var(--deskd-pink) !important;
+        padding: 0 !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    body.deskd.deskd-win-open {
+        overflow: hidden;
+    }
+
+    body.deskd .y2k-stars-bg,
+    body.deskd #y2k-cursor,
+    body.deskd .screensaver-canvas,
+    body.deskd .desktop-icons,
+    body.deskd .y2k-ticker-wrap,
+    body.deskd .y2k-webring,
+    body.deskd .header,
+    body.deskd .start-menu,
+    body.deskd .keitai-bar,
+    body.deskd #keitai-mail,
+    body.deskd #keitai-pull,
+    body.deskd #keitai-standby,
+    body.deskd .sticky-note,
+    body.deskd .bee-assistant,
+    body.deskd .y2k-balloon {
+        display: none !important;
+    }
+
+    .deskd-bev {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #fff #404040 #404040 #fff;
+        box-sizing: border-box;
+    }
+
+    .deskd-btn {
+        appearance: none;
+        font: 15px/1 'DotGothic16', monospace;
+        color: #000;
+        padding: 7px 12px;
+        text-decoration: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+    }
+
+    .deskd-btn:active,
+    .deskd-x:active {
+        border-color: #404040 #fff #fff #404040;
+    }
+
+    .deskd-btn:focus-visible,
+    .deskd-dock-item:focus-visible,
+    .deskd-jacket:focus-visible,
+    .deskd-notice:focus-visible {
+        outline: 2px dotted #000;
+        outline-offset: 2px;
+    }
+
+    .deskd-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--deskd-top);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6px;
+        z-index: 9000;
+    }
+
+    .deskd-home {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .deskd-desk {
+        min-height: 100vh;
+        min-height: 100dvh;
+        box-sizing: border-box;
+        padding: calc(var(--deskd-top) + 22px) 20px var(--deskd-dock);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        font-family: 'DotGothic16', monospace;
+        color: #000;
+    }
+
+    .deskd-logo {
+        width: min(300px, 74vw);
+        height: auto;
+        filter: brightness(0) invert(1);
+    }
+
+    .deskd-ep {
+        width: 100%;
+        max-width: 360px;
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, .2);
+    }
+
+    .deskd-ep[hidden] {
+        display: none;
+    }
+
+    .deskd-ep-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 30px;
+        padding: 0 3px 0 8px;
+        background: var(--deskd-brown);
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .deskd-x {
+        appearance: none;
+        width: 28px;
+        height: 24px;
+        padding: 0;
+        font: 15px/1 'DotGothic16', monospace;
+        color: #000;
+        cursor: pointer;
+    }
+
+    .deskd-ep-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .deskd-jacket {
+        display: block;
+        border: 2px solid;
+        border-color: #404040 #fff #fff #404040;
+    }
+
+    .deskd-jacket img {
+        display: block;
+        width: 100%;
+        height: clamp(130px, 30vh, 240px);
+        object-fit: cover;
+    }
+
+    .deskd-ep-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .deskd-ep-title {
+        font-size: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .deskd-ep-title small {
+        font-size: 12px;
+        color: #444;
+    }
+
+    .deskd-notice {
+        width: 100%;
+        max-width: 360px;
+        padding: 8px 10px;
+        font-size: 13px;
+        color: #000;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .deskd-scene {
+        display: block;
+        width: calc(100% + 40px);
+        max-width: none;
+        height: auto;
+        margin: auto -20px 0;
+        flex-shrink: 0;
+    }
+
+    .deskd-dock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: var(--deskd-dock);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        z-index: 9000;
+    }
+
+    .deskd-dock-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font: 13px/1 'DotGothic16', monospace;
+        color: #000;
+        text-decoration: none;
+        border: 2px solid transparent;
+    }
+
+    .deskd-dock-item img {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+    }
+
+    .deskd-dock-item.is-on {
+        border-color: #404040 #fff #fff #404040;
+        background: #b0b0b0;
+    }
+
+    body.deskd main.container {
+        padding: 0;
+        margin: 0;
+        max-width: none;
+    }
+
+    body.deskd main.container .window {
+        display: none !important;
+    }
+
+    body.deskd main.container .window.deskd-open {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed !important;
+        top: calc(var(--deskd-top) + 6px) !important;
+        bottom: calc(var(--deskd-dock) + 6px) !important;
+        left: 6px !important;
+        right: 6px !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        z-index: 8500 !important;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #fff #404040 #404040 #fff;
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, .25);
+        animation: deskd-pop .14s ease-out;
+    }
+
+    body.deskd .window.deskd-open > .title-bar {
+        flex-shrink: 0;
+        min-height: 32px;
+        padding: 0 3px 0 8px;
+        background: var(--deskd-brown) !important;
+        animation: none !important;
+    }
+
+    body.deskd .window.deskd-open > .title-bar .title-bar-text {
+        color: #fff !important;
+        font-family: 'DotGothic16', monospace !important;
+        font-weight: normal;
+        font-size: 14px;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    body.deskd .window.deskd-open .window-btn[data-action="minimize"],
+    body.deskd .window.deskd-open .window-btn[data-action="maximize"] {
+        display: none !important;
+    }
+
+    body.deskd .window.deskd-open .window-btn[data-action="close"] {
+        width: 30px;
+        height: 26px;
+        padding: 0;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #fff #404040 #404040 #fff;
+        color: #000;
+        font: 15px/1 'DotGothic16', monospace;
+    }
+
+    body.deskd .window.deskd-open .window-btn[data-action="close"]:active {
+        border-color: #404040 #fff #fff #404040;
+    }
+
+    body.deskd .window.deskd-open > .window-content {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+}
+
+@keyframes deskd-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
