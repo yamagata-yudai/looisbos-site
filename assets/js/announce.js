@@ -7,13 +7,13 @@
 window.LOOISBOS_ANNOUNCE = {
     ticker: [
         { text: '2/14(日) 下北沢 LIVE HAUS "permanent waves vol.03" 出演決定！', link: '#news-20261219' },
-        { text: '昼の公演です。バレンタインのペア割もあり🍫 予約は近日公開', link: '#live' },
+        { text: 'チケット取り置き受付中！バレンタインのペア割もあり🍫', link: 'toritori.html?event=livehaus-0214' },
         { text: '4th EP "Groceries" 配信中！', link: '#disco-groceries' },
     ],
 
-    stickyNote: '2/14(日) 下北沢<br><strong>LIVE HAUS</strong><br>昼の公演！予約は近日公開',
+    stickyNote: '2/14(日) 下北沢<br><strong>LIVE HAUS</strong><br>昼の公演！取り置き受付中',
 
-    phoneMail: { text: '2/14 下北沢 LIVE HAUS 出演決定！', link: '#live' },
+    phoneMail: { text: '2/14 下北沢 LIVE HAUS 取り置き受付中', link: 'toritori.html?event=livehaus-0214' },
 
     trayBalloon: {
         text: 'New EP "Groceries" 配信中！',
@@ -24,11 +24,11 @@ window.LOOISBOS_ANNOUNCE = {
     beeLines: [
         '新EP『Groceries』ぜったい聴いてね！🎵',
         '"Teenage" のMVがYouTubeで公開中だよ！',
-        '2/14は下北沢LIVE HAUSでライブ！お昼の公演だよ🎫',
+        '2/14は下北沢LIVE HAUSでライブ！取り置きはライブ一覧のボタンからだよ🎫',
     ],
 
     liveTile: '2/14 下北沢 LIVE HAUS',
-    ticketTile: '予約は近日公開',
+    ticketTile: '2/14 受付中',
 
     countdownTo: '2027-02-14T00:00:00+09:00',
 };

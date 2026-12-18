@@ -17,7 +17,7 @@
 const SPREADSHEET_ID = '1HLSDeWqhHk7W1pLmMOlaYZfeWvisT94w91N3yZgDMcY';
 const NOTIFY_EMAIL   = 'rooibossanova@gmail.com';
 
-const HEADERS     = ['受付日時', '名前', '枚数', 'メールアドレス'];
+const HEADERS     = ['受付日時', '名前', '枚数', 'メールアドレス', '券種', 'メッセージ'];
 const MAX_TICKETS = 10;
 
 function doPost(e) {
@@ -41,7 +41,9 @@ function doPost(e) {
     const eventName   = sanitize(p.eventName, 80) || eventId;
     const eventDate   = sanitize(p.eventDate, 80);
     const eventVenue  = sanitize(p.eventVenue, 80);
-    const eventCharge = sanitize(p.eventCharge, 40);
+    const eventCharge = sanitize(p.eventCharge, 60);
+    const ticketType  = sanitize(p.ticketType, 40);
+    const message     = sanitize(p.message, 300);
 
     const now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss');
 
@@ -49,13 +51,13 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
-      getEventSheet(eventId).appendRow([now, name, tickets, email]);
+      getEventSheet(eventId).appendRow([now, name, tickets, email, ticketType, message]);
     } finally {
       lock.releaseLock();
     }
 
-    sendConfirmationMail({ name, email, tickets, eventName, eventDate, eventVenue, eventCharge });
-    sendNotifyMail({ name, email, tickets, eventName, now });
+    sendConfirmationMail({ name, email, tickets, ticketType, eventName, eventDate, eventVenue, eventCharge });
+    sendNotifyMail({ name, email, tickets, ticketType, message, eventName, eventDate, now });
 
     return json({ result: 'success' });
   } catch (err) {
@@ -94,6 +96,7 @@ function sendConfirmationMail(d) {
     '────────────────────',
     `お名前：${d.name} 様`,
     `枚　数：${d.tickets}枚`,
+    ...(d.ticketType ? [`券　種：${d.ticketType}`] : []),
     '────────────────────',
     '',
     '■ イベント情報',
@@ -121,16 +124,20 @@ function sendConfirmationMail(d) {
 }
 
 function sendNotifyMail(d) {
+  const m = /^\d{4}\.(\d{2})\.(\d{2})/.exec(d.eventDate || '');
+  const day = m ? `${Number(m[1])}/${Number(m[2])} ` : '';
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
-    subject: `【取り置き通知】${d.eventName} — ${d.name} 様（${d.tickets}枚）`,
+    subject: `【${day}取り置き】${d.name}様 ${d.tickets}枚 — ${d.eventName}`,
     body: [
       '新しい取り置きが入りました。',
       '',
       `イベント：${d.eventName}`,
       `お名前　：${d.name} 様`,
       `枚　数　：${d.tickets}枚`,
+      ...(d.ticketType ? [`券　種　：${d.ticketType}`] : []),
       `メール　：${d.email}`,
+      ...(d.message ? [`メッセージ：${d.message}`] : []),
       `受付日時：${d.now}`,
     ].join('\n'),
   });

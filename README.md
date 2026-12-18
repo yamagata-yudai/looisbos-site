@@ -282,6 +282,22 @@ const EVENTS = {
 - 告知に載せるURLは `https://looisbos.com/toritori.html?event=himitsu-0823`
 - `?event=` を付けずに開くと、`open: true` の公演のうちいちばん上のものが表示されます。
 
+#### 券種とメッセージ（必要な公演だけ）
+
+前売とペア割のように券種を選ばせたいときは `types` を、ひとこと欄を出したいときは `message: true` を足します。
+
+```js
+types: [
+  { label: '前売', charge: 'adv ¥2,800（+1D）', step: 1 },
+  { label: 'バレンタイン・ペア割', charge: '2名で adv ¥5,000（+各1D）', step: 2, idSuffix: '-pair' },
+],
+message: true,
+```
+
+- `step: 2` の券種は2枚ずつ増減し、「（1組）」と表示されます。
+- `idSuffix` を付けた券種は、スプレッドシートで別タブ（例: `livehaus-0214-pair`）に記録されます。
+- 券種とメッセージをシートの列と通知メールに残すには、Apps Script 側を今の `gas_code.gs` に更新しておく必要があります（下の「仕組みを直すとき」）。
+
 ### 受付を終了する
 
 その公演の `open` を `false` に変えるだけ。ページは「受付は終了しました」の表示になり、
@@ -297,6 +313,10 @@ const EVENTS = {
 
 `gas_code.gs` を書き換えたときだけ、Apps Script側で再デプロイが必要です
 （公演を追加するだけなら再デプロイ不要）。
+
+再デプロイは、Apps Script で [デプロイ] → [デプロイを管理] → 鉛筆アイコン →
+バージョン「新バージョン」→ [デプロイ] の順に行うと、URLが変わらないので
+`toritori.html` の `SCRIPT_URL` を差し替える必要はありません。
 
 ### SNSでリンクを共有したときの表示について
 
