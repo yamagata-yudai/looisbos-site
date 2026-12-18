@@ -6,14 +6,14 @@
    ============================================================ */
 window.LOOISBOS_ANNOUNCE = {
     ticker: [
-        { text: '11/28 横浜天王町STUDIO OLIVE ご来場ありがとうございました🙏', link: '#news-20261216' },
-        { text: '次のライブは準備中！決まり次第SNSでお知らせします', link: '#live' },
+        { text: '2/14(日) 下北沢 LIVE HAUS "permanent waves vol.03" 出演決定！', link: '#news-20261219' },
+        { text: '昼の公演です。バレンタインのペア割もあり🍫 予約は近日公開', link: '#live' },
         { text: '4th EP "Groceries" 配信中！', link: '#disco-groceries' },
     ],
 
-    stickyNote: '11/28 天王町<br><strong>STUDIO OLIVE</strong><br>ありがとう！次のライブ準備中',
+    stickyNote: '2/14(日) 下北沢<br><strong>LIVE HAUS</strong><br>昼の公演！予約は近日公開',
 
-    phoneMail: { text: '11/28 STUDIO OLIVE ありがとうございました', link: '#news-20261216' },
+    phoneMail: { text: '2/14 下北沢 LIVE HAUS 出演決定！', link: '#live' },
 
     trayBalloon: {
         text: 'New EP "Groceries" 配信中！',
@@ -24,13 +24,13 @@ window.LOOISBOS_ANNOUNCE = {
     beeLines: [
         '新EP『Groceries』ぜったい聴いてね！🎵',
         '"Teenage" のMVがYouTubeで公開中だよ！',
-        '次のライブは準備中！決まったらSNSでお知らせするね🎫',
+        '2/14は下北沢LIVE HAUSでライブ！お昼の公演だよ🎫',
     ],
 
-    liveTile: '次回は準備中',
-    ticketTile: '受付中の公演なし',
+    liveTile: '2/14 下北沢 LIVE HAUS',
+    ticketTile: '予約は近日公開',
 
-    countdownTo: null,
+    countdownTo: '2027-02-14T00:00:00+09:00',
 };
 
 /* ここから下は触らなくてOK */

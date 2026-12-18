@@ -407,13 +407,13 @@
                                 <a href="#live" class="mycomp-tile mycomp-tile-hot open-window-link" data-window="live">
                                     <span class="ico ico-lg ico-live" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">live_schedule</span>
-                                    <span class="mycomp-tile-sub" data-announce="live-tile">次回は準備中</span>
+                                    <span class="mycomp-tile-sub" data-announce="live-tile">2/14 下北沢 LIVE HAUS</span>
                                 </a>
                                 <a href="toritori.html" class="mycomp-tile"
                                     target="_blank" rel="noopener">
                                     <span class="ico ico-lg ico-ticket" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">チケット取り置き</span>
-                                    <span class="mycomp-tile-sub" data-announce="ticket-tile">受付中の公演なし</span>
+                                    <span class="mycomp-tile-sub" data-announce="ticket-tile">予約は近日公開</span>
                                 </a>
                             </div>
                         </section>
@@ -424,7 +424,7 @@
                                 <a href="#news" class="mycomp-tile open-window-link" data-window="news">
                                     <span class="ico ico-lg ico-news" aria-hidden="true"></span>
                                     <span class="mycomp-tile-name">news.txt</span>
-                                    <span class="mycomp-tile-sub" data-announce="news-tile">12 件 ・ 2026.12.16</span>
+                                    <span class="mycomp-tile-sub" data-announce="news-tile">13 件 ・ 2026.12.19</span>
                                 </a>
                                 <a href="#bio" class="mycomp-tile open-window-link" data-window="bio">
                                     <span class="ico ico-lg ico-bio" aria-hidden="true"></span>
@@ -685,14 +685,24 @@
 
                 <div class="xp-tab-panel xp-tab-panel-active" id="live-upcoming" role="tabpanel">
 
-                <div class="live-card live-pickup" data-placeholder>
+                <div class="live-card live-pickup">
                     <div class="live-pin">★ NEXT</div>
-                    <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>次のライブは準備中です</h3>
-                    <p class="live-reserve">決まり次第、各SNSでお知らせします🍵
-                        <a href="https://x.com/looisbos" target="_blank">X (@looisbos)</a> /
-                        <a href="https://www.instagram.com/looisbos/?hl=ja" target="_blank">Instagram (@looisbos)</a>
+                    <p class="live-countdown" id="live-countdown"></p>
+                    <h3 class="live-title"><span class="ico ico-live" aria-hidden="true"></span>permanent waves vol.03</h3>
+                    <p class="live-sub">☀ DAY TIME 公演（昼開場）</p>
+                    <table class="live-meta">
+                        <tr><th>DATE</th><td>2027.02.14 (Sun)</td></tr>
+                        <tr><th>VENUE</th><td>下北沢 LIVE HAUS<br><small>東京都世田谷区北沢2-14-2 JOW3ビル B1（下北沢駅から徒歩約3分）</small></td></tr>
+                        <tr><th>TIME</th><td>open 12:00 / close 15:40</td></tr>
+                        <tr><th>TICKET</th><td>adv ¥2,800 / door ¥3,000（+1D）<br>バレンタイン・ペア割：2名で adv ¥5,000（+各1D）</td></tr>
+                        <tr><th>ACT</th><td>bergamot romance ／ Looisbos ／ persimmon ／ waffles</td></tr>
+                        <tr><th>DJ</th><td>marine boy (The Caraway) ／ tomomi</td></tr>
+                    </table>
+                    <p class="live-reserve">ご予約の受付は近日公開です。決まり次第、ここと各SNSでお知らせします🍵
+                        <a href="https://x.com/looisbos" target="_blank" rel="noopener">X (@looisbos)</a> /
+                        <a href="https://www.instagram.com/looisbos/?hl=ja" target="_blank" rel="noopener">Instagram (@looisbos)</a>
                     </p>
-                    <p class="live-reserve live-reserve-en" lang="en">Next show: TBA. Follow us on X or Instagram for updates.</p>
+                    <p class="live-reserve live-reserve-en" lang="en">Sun, Feb 14, 2027 at Shimokitazawa LIVE HAUS (daytime show). Ticket reservations open soon.</p>
                 </div>
                 </div>
 
@@ -790,6 +800,17 @@
                 <h2 class="section-title">Latest Updates</h2>
                 <p class="news-lang-note" lang="en">News is posted in Japanese. Show details are listed in live_schedule, and releases in Discography.</p>
                 <div class="news-grid">
+                    <article class="news-item" id="news-20261219">
+                        <span class="news-date">2026.12.19 (Sat)</span>
+                        <h3 class="news-title"><span class="ico ico-news" aria-hidden="true"></span>【LIVE】2/14 下北沢 LIVE HAUS "permanent waves vol.03" 出演決定！</h3>
+                        <div class="news-excerpt">
+                            次のライブが決まりました！<br><br>
+                            2/14(日)、下北沢 LIVE HAUS の <strong>"permanent waves vol.03"</strong> に出演します🎸<br>
+                            <strong>お昼の公演</strong>（open 12:00）です。バレンタインのペア割もあります🍫<br><br>
+                            ご予約の受付は近日公開です。決まり次第お知らせします！
+                            <p class="news-more"><a href="#live" class="open-window-link" data-window="live"><span class="ico ico-live" aria-hidden="true"></span> 日時・料金・出演者は live_schedule で</a></p>
+                        </div>
+                    </article>
                     <article class="news-item" id="news-20261216">
                         <span class="news-date">2026.12.16 (Wed)</span>
                         <h3 class="news-title"><span class="ico ico-news" aria-hidden="true"></span>【御礼】11/28 横浜天王町 STUDIO OLIVE 終演しました</h3>
@@ -1547,7 +1568,7 @@
         <a href=""></a>
     </div>
 
-    <script src="assets/js/announce.js?v=20261216"></script>
+    <script src="assets/js/announce.js?v=20261219"></script>
     <script src="assets/js/script.js?v=20261216"></script>
     <script>
 
