@@ -197,7 +197,7 @@ label{
   margin-bottom:6px;
   font-family:'Outfit',sans-serif;
 }
-input,textarea{
+input{
   width:100%;
   font-family:'Zen Kaku Gothic New',sans-serif;
   font-size:15px;
@@ -211,12 +211,11 @@ input,textarea{
   -webkit-appearance:none;
   appearance:none;
 }
-textarea{resize:vertical;min-height:84px;line-height:1.6}
-input:focus,textarea:focus{
+input:focus{
   border-color:var(--ocean);
   box-shadow:0 0 0 3px rgba(43,122,158,0.12);
 }
-input::placeholder,textarea::placeholder{color:#C4AD8A;font-size:13px}
+input::placeholder{color:#C4AD8A;font-size:13px}
 label small{font-weight:400;color:var(--text-mid);letter-spacing:0}
 .type-options{display:flex;flex-wrap:wrap;gap:8px}
 .type-option{flex:1 1 140px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--sand-deep);border-radius:12px;background:#fff;cursor:pointer;font-family:'Zen Kaku Gothic New',sans-serif;transition:border-color 0.2s,background 0.2s}
@@ -463,11 +462,6 @@ input.error:focus{
       <p class="error-msg" id="emailError">正しいメールアドレスを入力してください</p>
     </div>
 
-    <div class="form-group" id="messageGroup" hidden>
-      <label for="messageInput">MESSAGE <small>（任意）</small></label>
-      <textarea id="messageInput" rows="3" maxlength="300" placeholder="バンドへのひとことなど"></textarea>
-    </div>
-
     <button class="submit-btn" id="submitBtn" onclick="submitForm()">取り置きを確定する ☀️</button>
     <p class="footer-note">※ 取り置き後のキャンセルはDMにてご連絡ください</p>
   </div>
@@ -498,7 +492,6 @@ const EVENTS = {
       { label: '前売', charge: 'adv ¥2,800（+1D）', step: 1 },
       { label: 'バレンタイン・ペア割', charge: '2名で adv ¥5,000（+各1D）', step: 2, idSuffix: '-pair' },
     ],
-    message: true,
     open: true,
   },
   'olive-1128': {
@@ -569,7 +562,6 @@ function renderEvent(ev) {
   setText('evCharge', ev.charge ? 'charge ' + ev.charge : '');
   document.title = `チケット取り置き（${ev.name}） — Looisbos`;
   renderTypes(ev.types || []);
-  document.getElementById('messageGroup').hidden = !ev.message;
 }
 
 function renderTypes(types) {
@@ -707,7 +699,6 @@ async function submitForm() {
 
   const name  = document.getElementById('nameInput').value.trim();
   const email = document.getElementById('emailInput').value.trim();
-  const message = currentEvent.message ? document.getElementById('messageInput').value.trim() : '';
   const type = currentType;
 
   const submitBtn = document.getElementById('submitBtn');
@@ -727,8 +718,6 @@ async function submitForm() {
         eventDate:   currentEvent.date,
         eventVenue:  currentEvent.venue,
         eventCharge: type ? type.charge : currentEvent.charge.replace(/<br>/g, ' / '),
-        ticketType:  type ? type.label : '',
-        message,
       })
     });
 
@@ -753,7 +742,6 @@ function resetForm() {
   document.getElementById('emailInput').value = '';
   setFieldError('nameInput',  'nameError',  false);
   setFieldError('emailInput', 'emailError', false);
-  document.getElementById('messageInput').value = '';
   ticketCount = ticketStep();
   showCount();
 }

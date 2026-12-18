@@ -282,21 +282,20 @@ const EVENTS = {
 - 告知に載せるURLは `https://looisbos.com/toritori.html?event=himitsu-0823`
 - `?event=` を付けずに開くと、`open: true` の公演のうちいちばん上のものが表示されます。
 
-#### 券種とメッセージ（必要な公演だけ）
+#### 券種（必要な公演だけ）
 
-前売とペア割のように券種を選ばせたいときは `types` を、ひとこと欄を出したいときは `message: true` を足します。
+前売とペア割のように券種を選ばせたいときは `types` を足します。
 
 ```js
 types: [
   { label: '前売', charge: 'adv ¥2,800（+1D）', step: 1 },
   { label: 'バレンタイン・ペア割', charge: '2名で adv ¥5,000（+各1D）', step: 2, idSuffix: '-pair' },
 ],
-message: true,
 ```
 
 - `step: 2` の券種は2枚ずつ増減し、「（1組）」と表示されます。
 - `idSuffix` を付けた券種は、スプレッドシートで別タブ（例: `livehaus-0214-pair`）に記録されます。
-- 券種とメッセージをシートの列と通知メールに残すには、Apps Script 側を今の `gas_code.gs` に更新しておく必要があります（下の「仕組みを直すとき」）。
+- 通知メールと確認メールの公演名に「（バレンタイン・ペア割）」のように券種が付きます。Apps Script の更新は不要です。
 
 ### 受付を終了する
 
