@@ -759,18 +759,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const viewerImg = document.getElementById('viewer-img');
     const viewerCaption = document.getElementById('viewer-caption');
     const photoThumbs = Array.from(document.querySelectorAll('.photo-thumb'));
+    const bioFrames = Array.from(document.querySelectorAll('.bio-frame'));
+    let viewerList = photoThumbs;
     let viewerIndex = 0;
     let slideshowTimer = null;
 
     function showPhoto(index) {
-        viewerIndex = (index + photoThumbs.length) % photoThumbs.length;
-        const thumb = photoThumbs[viewerIndex];
+        viewerIndex = (index + viewerList.length) % viewerList.length;
+        const thumb = viewerList[viewerIndex];
         viewerImg.src = thumb.dataset.full;
         viewerImg.alt = thumb.querySelector('img').alt;
-        viewerCaption.textContent = `${viewerIndex + 1} / ${photoThumbs.length} — ${thumb.dataset.name}`;
+        viewerCaption.textContent = `${viewerIndex + 1} / ${viewerList.length} — ${thumb.dataset.name}`;
     }
 
-    function openViewer(index) {
+    function openViewer(index, list) {
+        viewerList = list || photoThumbs;
         showPhoto(index);
         photoViewer.classList.add('open');
     }
@@ -787,9 +790,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (photoViewer && photoThumbs.length) {
+    if (photoViewer && (photoThumbs.length || bioFrames.length)) {
         photoThumbs.forEach((thumb, i) => {
-            thumb.addEventListener('click', () => openViewer(i));
+            thumb.addEventListener('click', () => openViewer(i, photoThumbs));
+        });
+        bioFrames.forEach((frame, i) => {
+            frame.addEventListener('click', () => openViewer(i, bioFrames));
         });
 
         document.getElementById('viewer-close-btn').addEventListener('click', closeViewer);
@@ -810,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const slideshowBtn = document.getElementById('slideshow-btn');
         if (slideshowBtn) {
             slideshowBtn.addEventListener('click', () => {
-                openViewer(0);
+                openViewer(0, photoThumbs);
                 slideshowTimer = setInterval(() => showPhoto(viewerIndex + 1), 3500);
             });
         }

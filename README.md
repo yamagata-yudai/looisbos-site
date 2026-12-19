@@ -202,13 +202,17 @@ SNSに貼ったときのプレビュー画像は、作品ごとではなくサ�
 
 <!-- メンバー1人分 -->
 <div class="member">
-    <i class="fa-solid fa-drum"></i>   <!-- アイコン（fa-drumなどを変更） -->
-    <h3 class="member-name">Gatta</h3> <!-- 名前 -->
-    <p class="member-role">Vocal & Drums</p> <!-- 担当 -->
+    <div class="member-inst" aria-hidden="true">                                  <!-- 楽器の絵（楽器 → マイクの順） -->
+        <svg class="inst inst-kit" viewBox="0 0 36 28"><use href="#i-kit"/></svg>
+        <span class="inst-plus">+</span>
+        <svg class="inst inst-mic" viewBox="0 0 24 24"><use href="#i-mic"/></svg>
+    </div>
+    <h3 class="member-name">Gatta</h3>                                             <!-- 名前 -->
+    <p class="member-role">Drums & Vocal<span class="member-role-ja">ドラム＆ボーカル</span></p> <!-- 担当（英語＋日本語） -->
 </div>
 ```
 
-アイコンは [Font Awesome](https://fontawesome.com/icons) のアイコン名を使用。例：`fa-guitar`、`fa-drum`、`fa-microphone` など。
+楽器の絵は index.html 先頭の `<symbol>` を使う。ドラム `i-kit`（class `inst-kit`, viewBox 0 0 36 28）、ギター `i-egtr`（`inst-gtr`, 0 0 20 38）、ベース `i-bass`（`inst-bass`, 0 0 20 43）、マイク `i-mic`（`inst-mic`, 0 0 24 24）。兼任は楽器を先、マイクを後に並べる。
 
 ---
 
