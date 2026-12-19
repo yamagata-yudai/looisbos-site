@@ -561,6 +561,41 @@ h3 {
     color: #888;
 }
 
+@media (min-width: 769px) {
+    body.desktop-os #bio {
+        width: 600px;
+    }
+
+    body.desktop-os .members {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body.desktop-os .member {
+        padding: 10px 6px;
+    }
+
+    body.desktop-os .member-inst {
+        gap: 4px;
+    }
+
+    body.desktop-os .inst-kit {
+        height: 40px;
+    }
+
+    body.desktop-os .inst-mic {
+        height: 28px;
+    }
+
+    body.desktop-os .member-role {
+        font-size: .85rem;
+    }
+
+    body.desktop-os .member-role-ja {
+        font-size: .75rem;
+    }
+}
+
 .bio-hero {
     margin: 0 0 1.5rem;
     padding: 6px 6px 4px;
