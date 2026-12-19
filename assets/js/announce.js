@@ -8,6 +8,7 @@ window.LOOISBOS_ANNOUNCE = {
     ticker: [
         { text: '2/14(日) 下北沢 LIVE HAUS "permanent waves vol.03" 出演決定！', link: '#news-20261219' },
         { text: 'チケット取り置き受付中！バレンタインのペア割もあり🍫', link: 'toritori.html?event=livehaus-0214' },
+        { text: 'ポッドキャスト「ゆっくりお茶でも」#60「福岡は36度5分」配信中🍵', link: '#news-20261217' },
         { text: '4th EP "Groceries" 配信中！', link: '#disco-groceries' },
     ],
 
