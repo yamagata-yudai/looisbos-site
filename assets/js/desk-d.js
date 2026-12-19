@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const LISTEN = 'https://friendship.lnk.to/Groceries_Looisbos';
     const notice = (window.LOOISBOS_ANNOUNCE || {}).phoneMail;
+    const flyer = (window.LOOISBOS_ANNOUNCE || {}).phoneFlyer;
 
     const top = document.createElement('div');
     top.className = 'deskd-top deskd-bev';
@@ -33,6 +34,33 @@ document.addEventListener('DOMContentLoaded', () => {
             '<rect x="0" y="18" width="64" height="1"/>' +
         '</g></svg>';
 
+    if (flyer && flyer.image) {
+        const win = document.createElement('section');
+        win.className = 'deskd-ep deskd-flyer deskd-bev';
+        win.setAttribute('aria-label', flyer.alt || 'フライヤー');
+        win.innerHTML =
+            '<div class="deskd-ep-bar"><span></span>' +
+            '<button type="button" class="deskd-x deskd-bev" aria-label="閉じる">×</button></div>' +
+            '<div class="deskd-ep-body">' +
+                '<a class="deskd-jacket deskd-flyer-img" target="_blank" rel="noopener"><img alt=""></a>' +
+                '<div class="deskd-ep-row"><span class="deskd-flyer-hint">タップで拡大</span>' +
+                '<a class="deskd-btn deskd-bev deskd-listen deskd-flyer-btn"></a></div>' +
+            '</div>';
+        win.querySelector('.deskd-ep-bar span').textContent = flyer.title || 'NEXT LIVE';
+        const imgLink = win.querySelector('.deskd-flyer-img');
+        imgLink.href = flyer.image;
+        imgLink.querySelector('img').src = flyer.image;
+        imgLink.querySelector('img').alt = flyer.alt || '';
+        const btn = win.querySelector('.deskd-flyer-btn');
+        btn.textContent = flyer.buttonText || '詳しく見る';
+        btn.href = flyer.link || '#live';
+        if (!btn.getAttribute('href').startsWith('#')) {
+            btn.target = '_blank';
+            btn.rel = 'noopener';
+        }
+        desk.querySelector('.deskd-logo').after(win);
+    }
+
     if (notice && notice.text) {
         const a = document.createElement('a');
         a.className = 'deskd-notice deskd-bev';
@@ -42,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
             a.rel = 'noopener';
         }
         a.textContent = '✉ ' + notice.text;
-        desk.querySelector('.deskd-ep').after(a);
+        desk.querySelector('.deskd-ep:not(.deskd-flyer)').after(a);
     }
 
     const dock = document.createElement('nav');
@@ -64,11 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
     main.after(dock);
 
     const store = (fn) => { try { return fn(window.sessionStorage); } catch (e) { return null; } };
-    const ep = desk.querySelector('.deskd-ep');
-    if (store(s => s.getItem('lb_deskd_ep_closed'))) ep.hidden = true;
-    desk.querySelector('.deskd-x').addEventListener('click', () => {
-        ep.hidden = true;
-        store(s => s.setItem('lb_deskd_ep_closed', '1'));
+    [['.deskd-ep:not(.deskd-flyer)', 'lb_deskd_ep_closed'], ['.deskd-flyer', 'lb_deskd_flyer_closed']].forEach(([sel, key]) => {
+        const win = desk.querySelector(sel);
+        if (!win) return;
+        if (store(s => s.getItem(key))) win.hidden = true;
+        win.querySelector('.deskd-x').addEventListener('click', () => {
+            win.hidden = true;
+            store(s => s.setItem(key, '1'));
+        });
     });
 
     let current = null;

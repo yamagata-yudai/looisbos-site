@@ -15,6 +15,15 @@ window.LOOISBOS_ANNOUNCE = {
 
     phoneMail: { text: '2/14 下北沢 LIVE HAUS 取り置き受付中', link: 'toritori.html?event=livehaus-0214' },
 
+    // スマホのトップ画面に出すフライヤーの窓。出さないときは phoneFlyer: null にする
+    phoneFlyer: {
+        title: '!! NEXT LIVE 2/14 !!',
+        image: 'assets/images/flyer_0214.jpg',
+        alt: 'permanent waves vol.03 フライヤー',
+        buttonText: '🎫 取り置き',
+        link: 'toritori.html?event=livehaus-0214',
+    },
+
     trayBalloon: {
         text: 'New EP "Groceries" 配信中！',
         linkText: '▶ 聴いてみる',

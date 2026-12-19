@@ -143,6 +143,15 @@ h1{
   line-height:1.2;
   margin-bottom:4px;
 }
+.event-flyer{
+  display:block;
+  margin:0 0 1.2rem;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(90,60,20,0.18);
+}
+.event-flyer[hidden]{display:none}
+.event-flyer img{display:block;width:100%;height:auto}
 .event-info{
   color:var(--text-mid);
   font-size:14px;
@@ -426,6 +435,7 @@ input.error:focus{
 
     <div class="band-badge"><span>🌴</span> GUEST LIST</div>
     <h1>チケット取り置き</h1>
+    <a class="event-flyer" id="evFlyer" target="_blank" rel="noopener" hidden><img id="evFlyerImg" alt=""></a>
     <div class="event-info">
       <div class="event-name" id="evName"></div>
       <span class="date" id="evDate"></span>
@@ -486,6 +496,7 @@ const EVENTS = {
     access: '東京都世田谷区北沢2-14-2 JOW3ビル B1<br>下北沢駅から徒歩約3分',
     time: 'OPEN 12:00 &nbsp;/&nbsp; CLOSE 15:40（DAY TIME）',
     charge: 'adv ¥2,800 / door ¥3,000（+1D）<br>バレンタイン・ペア割 2名で adv ¥5,000（+各1D）',
+    flyer: 'assets/images/flyer_0214.jpg',
     // 券種を選ばせる公演だけ types を書く。step:2 は2枚ずつ（ペア）。
     // idSuffix を付けた券種はスプレッドシートで別タブになる
     types: [
@@ -560,8 +571,19 @@ function renderEvent(ev) {
   setText('evAccess', ev.access);
   setText('evTime',   ev.time);
   setText('evCharge', ev.charge ? 'charge ' + ev.charge : '');
+  renderFlyer(ev);
   document.title = `チケット取り置き（${ev.name}） — Looisbos`;
   renderTypes(ev.types || []);
+}
+
+function renderFlyer(ev) {
+  const link = document.getElementById('evFlyer');
+  link.hidden = !ev.flyer;
+  if (!ev.flyer) return;
+  link.href = ev.flyer;
+  const img = document.getElementById('evFlyerImg');
+  img.src = ev.flyer;
+  img.alt = `${ev.name} フライヤー`;
 }
 
 function renderTypes(types) {

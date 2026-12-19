@@ -94,6 +94,10 @@ live_schedule のカードに `<p class="live-countdown" id="live-countdown"></p
 
 マイ コンピュータの news.txt の「○ 件 ・ 日付」と、live_schedule の「PAST (○)」は自動で数えます。
 
+スマホのトップ画面にフライヤーの窓を出すときは `phoneFlyer` に画像と取り置きページを書きます。
+出さないときは `phoneFlyer: null` にします。フライヤー画像は `assets/images/` に、
+横 1000px 前後・300KB 以下を目安に置いてください。
+
 #### 新しいライブが決まったときの流れ
 
 1. `index.html` の live_schedule の UPCOMING にカードを足す（下の「ニュース」と同じ要領）
@@ -296,6 +300,11 @@ types: [
 - `step: 2` の券種は2枚ずつ増減し、「（1組）」と表示されます。
 - `idSuffix` を付けた券種は、スプレッドシートで別タブ（例: `livehaus-0214-pair`）に記録されます。
 - 通知メールと確認メールの公演名に「（バレンタイン・ペア割）」のように券種が付きます。Apps Script の更新は不要です。
+
+#### フライヤー（任意）
+
+`flyer: 'assets/images/flyer_0214.jpg',` を足すと、取り置きページのいちばん上にフライヤーが出ます。
+タップすると画像だけを大きく開けます。
 
 ### 受付を終了する
 
